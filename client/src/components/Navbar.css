@@ -1,0 +1,153 @@
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #edf0f4;
+  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  width: min(1240px, 92%);
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #172b4d;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #24466f;
+  border-radius: 12px;
+}
+
+.logo-accent {
+  color: #477bb6;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-links a {
+  position: relative;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #24466f;
+}
+
+.navbar-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #477bb6;
+  border-radius: 2px;
+}
+
+.navbar-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid #dce4ee;
+  border-radius: 9px;
+  color: #24466f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.navbar-account:hover {
+  background: #f0f5fa;
+}
+
+.mobile-menu-button {
+  display: none;
+  background: transparent;
+  color: #172b4d;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .navbar {
+    min-height: 70px;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+  }
+
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    padding: 22px 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+    box-shadow: 0 12px 20px rgba(20, 40, 65, 0.08);
+  }
+
+  .navbar-menu-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .navbar-links a.active::after {
+    display: none;
+  }
+
+  .navbar-account {
+    width: fit-content;
+  }
+}

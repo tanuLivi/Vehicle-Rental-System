@@ -1,122 +1,163 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import Home from "./pages/Home";
+
+// Temporary page component
+// These pages will be replaced with the actual member pages later.
+function ComingSoon({ title }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div
+      style={{
+        minHeight: "70vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "30px",
+        textAlign: "center",
+      }}
+    >
+      <h1 style={{ marginBottom: "15px" }}>{title}</h1>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <p>
+        This page is currently under development.
+        Please check back soon.
+      </p>
+    </div>
+  );
 }
 
-export default App
+// Page not found
+function NotFound() {
+  return (
+    <div
+      style={{
+        minHeight: "70vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        padding: "30px",
+      }}
+    >
+      <h1>404 - Page Not Found</h1>
+
+      <p style={{ marginTop: "10px" }}>
+        Sorry, the page you are looking for does not exist.
+      </p>
+
+      <a
+        href="/"
+        style={{
+          marginTop: "20px",
+          padding: "12px 24px",
+          backgroundColor: "#24466f",
+          color: "#ffffff",
+          borderRadius: "8px",
+          textDecoration: "none",
+          fontWeight: "600",
+        }}
+      >
+        Back to Home
+      </a>
+    </div>
+  );
+}
+
+// Main application
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+
+        {/* Customer Home Page */}
+        <Route path="/" element={<Home />} />
+
+        {/* Customer Pages */}
+        <Route
+          path="/vehicles"
+          element={<ComingSoon title="Browse Vehicles" />}
+        />
+
+        <Route
+          path="/categories"
+          element={<ComingSoon title="Vehicle Categories" />}
+        />
+
+        <Route
+          path="/bookings"
+          element={<ComingSoon title="My Bookings" />}
+        />
+
+        <Route
+          path="/payments"
+          element={<ComingSoon title="Payment History" />}
+        />
+
+        <Route
+          path="/login"
+          element={<ComingSoon title="Customer Login" />}
+        />
+
+        <Route
+          path="/register"
+          element={<ComingSoon title="Customer Registration" />}
+        />
+
+        <Route
+          path="/about"
+          element={<ComingSoon title="About VehicleRent" />}
+        />
+
+        {/* Admin Pages */}
+        <Route
+          path="/admin"
+          element={<ComingSoon title="Admin Dashboard" />}
+        />
+
+        <Route
+          path="/admin/login"
+          element={<ComingSoon title="Admin Login" />}
+        />
+
+        <Route
+          path="/admin/customers"
+          element={<ComingSoon title="Manage Customers" />}
+        />
+
+        <Route
+          path="/admin/vehicles"
+          element={<ComingSoon title="Manage Vehicles" />}
+        />
+
+        <Route
+          path="/admin/categories"
+          element={<ComingSoon title="Manage Categories" />}
+        />
+
+        <Route
+          path="/admin/bookings"
+          element={<ComingSoon title="Manage Bookings" />}
+        />
+
+        <Route
+          path="/admin/payments"
+          element={<ComingSoon title="Manage Payments" />}
+        />
+
+        <Route
+          path="/admin/rentals"
+          element={<ComingSoon title="Manage Rentals" />}
+        />
+
+        {/* Unknown URLs */}
+        <Route path="*" element={<NotFound />} />
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
