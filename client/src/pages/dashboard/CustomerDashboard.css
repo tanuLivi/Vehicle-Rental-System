@@ -1,0 +1,480 @@
+
+/* =========================================
+   VEHICLERENT - CUSTOMER DASHBOARD
+========================================= */
+
+.customer-dashboard-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+  color: #172b4d;
+}
+
+.customer-dashboard-layout {
+  width: 100%;
+  min-height: 650px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* MAIN CONTENT */
+
+.customer-dashboard-main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 42px 45px 65px;
+}
+
+/* WELCOME HEADING */
+
+.customer-dashboard-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.customer-dashboard-heading h1 {
+  margin-bottom: 7px;
+  color: #172b4d;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.customer-dashboard-heading p {
+  color: #7b8798;
+  font-size: 14px;
+}
+
+.customer-dashboard-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #477bb6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.dashboard-menu-toggle {
+  display: none;
+  padding: 9px;
+  border: 1px solid #e3e9f0;
+  border-radius: 8px;
+  color: #24466f;
+  background: #ffffff;
+}
+
+/* STATISTICS CARDS */
+
+.customer-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 42px;
+}
+
+.customer-stat-card {
+  min-height: 135px;
+  padding: 23px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(23, 43, 77, 0.025);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.customer-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(23, 43, 77, 0.07);
+}
+
+.customer-stat-icon {
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.customer-stat-icon.blue {
+  color: #376b9f;
+  background: #eaf2fb;
+}
+
+.customer-stat-icon.green {
+  color: #25835a;
+  background: #e8f5ed;
+}
+
+.customer-stat-icon.purple {
+  color: #7754a3;
+  background: #f1ebf9;
+}
+
+.customer-stat-info {
+  min-width: 0;
+}
+
+.customer-stat-info span {
+  display: block;
+  margin-bottom: 9px;
+  color: #788496;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.customer-stat-info h2 {
+  color: #172b4d;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+/* RECENT BOOKINGS SECTION */
+
+.customer-recent-bookings {
+  padding: 27px;
+  border: 1px solid #e8edf3;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(23, 43, 77, 0.025);
+}
+
+.customer-bookings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.customer-bookings-heading h2 {
+  color: #172b4d;
+  font-size: 21px;
+}
+
+.customer-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #477bb6;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.customer-view-all:hover {
+  color: #172f50;
+}
+
+/* TABLE */
+
+.customer-bookings-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.customer-bookings-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+
+.customer-bookings-table th {
+  padding: 15px 17px;
+  color: #65748a;
+  background: #f3f6fa;
+  border-bottom: 1px solid #e8edf3;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.customer-bookings-table th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.customer-bookings-table th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.customer-bookings-table td {
+  padding: 17px;
+  border-bottom: 1px solid #edf0f4;
+  color: #59677b;
+  font-size: 13px;
+}
+
+.customer-bookings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.customer-bookings-table tbody tr:hover {
+  background: #fafbfd;
+}
+
+.booking-id {
+  color: #315f91 !important;
+  font-weight: 700;
+}
+
+.booking-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #263d5c;
+  font-weight: 600;
+}
+
+.booking-vehicle-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #376b9f;
+  background: #eaf2fb;
+}
+
+.customer-booking-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.customer-booking-status.confirmed {
+  color: #20764f;
+  background: #e7f5ed;
+}
+
+.customer-booking-status.pending {
+  color: #9b6a1c;
+  background: #fff3df;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.booking-action-link {
+  color: #477bb6;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.booking-action-link:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE BOOKING CARDS */
+
+.customer-mobile-bookings {
+  display: none;
+}
+
+.customer-mobile-booking-card {
+  padding: 17px;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.mobile-booking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mobile-booking-top > strong {
+  color: #315f91;
+  font-size: 13px;
+}
+
+.mobile-booking-vehicle,
+.mobile-booking-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.mobile-booking-vehicle strong {
+  color: #263d5c;
+}
+
+.customer-mobile-booking-card > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0f4;
+  color: #477bb6;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* HELP / BROWSE VEHICLES */
+
+.customer-dashboard-help {
+  margin-top: 27px;
+  padding: 21px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #dce7f2;
+  border-radius: 12px;
+  background: #edf3f9;
+}
+
+.customer-help-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #315f91;
+  background: #ffffff;
+}
+
+.customer-dashboard-help > div:nth-child(2) {
+  flex: 1;
+}
+
+.customer-dashboard-help h3 {
+  margin-bottom: 5px;
+  color: #24466f;
+  font-size: 14px;
+}
+
+.customer-dashboard-help p {
+  color: #6c7d92;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.customer-dashboard-help > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  color: #315f91;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.customer-dashboard-help > a:hover {
+  color: #172b4d;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .customer-dashboard-main {
+    padding: 35px 25px 55px;
+  }
+
+  .customer-dashboard-stats {
+    gap: 13px;
+  }
+
+  .customer-stat-card {
+    padding: 17px;
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .customer-dashboard-main {
+    width: 100%;
+    padding: 27px 5% 50px;
+  }
+
+  .dashboard-menu-toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  .customer-dashboard-heading {
+    align-items: center;
+  }
+
+  .customer-dashboard-heading h1 {
+    font-size: 25px;
+  }
+
+  .customer-dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .customer-stat-card {
+    min-height: 95px;
+  }
+
+  .customer-recent-bookings {
+    padding: 18px;
+  }
+
+  .customer-bookings-table-wrapper {
+    display: none;
+  }
+
+  .customer-mobile-bookings {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .customer-dashboard-help {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .customer-dashboard-help > div:nth-child(2) {
+    min-width: 180px;
+  }
+
+  .customer-dashboard-help > a {
+    margin-left: 59px;
+  }
+}
+
+@media (max-width: 420px) {
+  .customer-bookings-heading {
+    align-items: flex-start;
+  }
+
+  .customer-bookings-heading h2 {
+    font-size: 18px;
+  }
+
+  .customer-view-all {
+    font-size: 11px;
+  }
+}
